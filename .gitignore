@@ -30,3 +30,6 @@ runs/
 # Privacy check (script + personal strings) - stays local
 .privacy-denylist
 scripts/privacy_check.py
+
+# Claude Code session instructions - stays local
+CLAUDE.md

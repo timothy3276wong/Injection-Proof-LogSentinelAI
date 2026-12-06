@@ -14,7 +14,7 @@ _Living document. Last updated: 2026-11-29._
   - Done: first end-to-end run — 4 lines of `sample-logs/access-10k.log`, chunk size 2, both chunks returned valid JSON that passed schema validation (details in `run-log.md`).
   - Disclosure sent 2026-12-06; repo clean-up done. Result visuals made (`docs/img/`) and the project added to the career profile. LinkedIn post written. Every Definition of Done item is met. Open: the maintainer's reply to the disclosure; an upstream PR stays optional.
   - Model decision: laptop is CPU-only (i5-1235U, 16 GB, Iris Xe) → `qwen2.5:3b` for development, `qwen2.5:7b` for the before/after runs.
-  - Setup details and Windows gotchas (`PYTHONUTF8=1`): see `CLAUDE.md`.
+  - Setup details and Windows gotchas (`PYTHONUTF8=1`): see `CLAUDE.md` (local only, not in the public repo).
 - **First task:** clone the fork, set up the environment (Python 3.11/3.12 + Ollama), configure LogSentinelAI to use the local Ollama backend, and get **one** test run producing valid JSON output on a sample log. Nothing else works until the backend is configured.
 - **Second task:** find the exact place in the code where a chunk's raw log text is inserted into the LLM prompt. That single location is both where the vulnerability lives and where the defense goes. Report it back before changing anything.
 - **Work in small, reviewable PRs.** Explain each change; the author needs to understand every line (interview requirement).
@@ -278,3 +278,4 @@ _Append-only, newest last. Each entry: date — what happened, and why for decis
 - **Project added to the author's career profile** (a separate private repo): a project file with facts and resume bullets, new skills rows, and a rule linking the project title to this repo.
 - **README:** added the results chart (`docs/img/results-by-model.png`) to the Results section.
 - **Project complete.** LinkedIn post written by the author from the story-style draft, with `results-by-model.png` and `pipeline.png` as images. Every Definition of Done item is met: the fork runs end-to-end, the base tool was shown manipulable, both defenses were built and measured on seven models, the private disclosure was sent, the repo was cleaned up, and the project is in the career profile. Merged branches deleted; `main` and `eval/base` (the base version used for the comparison) remain. Still open: the maintainer's reply to the disclosure, to be logged here when it arrives; an upstream PR stays optional.
+- **`CLAUDE.md` removed from the public repo (author's decision).** It is now gitignored and kept only in the author's local copy; earlier commits still contain it. Commits no longer carry a Claude co-author line.
